@@ -1,0 +1,62 @@
+[project]
+name = "apple-mail-mcp-server"
+version = "0.1.0"
+description = "MCP server for Apple Mail on macOS: instant search and reading across all your accounts, plus safe, confirmed sending of real, properly threaded emails. Works with Claude, Claude Code, Cursor and any MCP client."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sanjay Sunil" }]
+keywords = [
+  "mcp", "model-context-protocol", "mcp-server", "apple-mail", "mail-app", "macos", "email",
+  "claude", "claude-code", "claude-desktop", "cursor", "ai-agent", "llm", "icloud", "gmail",
+  "smtp", "imap", "email-automation", "ai-email-assistant",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: MacOS X",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Email",
+  "Topic :: Communications :: Email :: Email Clients (MUA)",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["mcp>=1.2,<2"]
+
+[project.urls]
+Homepage = "https://github.com/SanjaySunil/apple-mail-mcp"
+Repository = "https://github.com/SanjaySunil/apple-mail-mcp"
+Issues = "https://github.com/SanjaySunil/apple-mail-mcp/issues"
+
+[project.scripts]
+apple-mail-mcp = "apple_mail_mcp.server:main"
+apple-mail-mcp-server = "apple_mail_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apple_mail_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: runs against the real Apple Mail on this Mac (read-only); opt in with -m live"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

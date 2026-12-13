@@ -1,0 +1,33 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you asked for, what you expected, and what happened instead. Please remove any personal email content.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "e.g. 27.0.1"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: "e.g. Claude Desktop, Claude Code, Cursor"
+  - type: input
+    id: accounts
+    attributes:
+      label: Mail account types involved
+      placeholder: "e.g. iCloud, Gmail, Exchange"
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      render: text

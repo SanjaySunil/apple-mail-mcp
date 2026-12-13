@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.SanjaySunil/apple-mail-mcp",
+  "description": "Apple Mail on macOS: fast search and reading across all accounts, plus confirmed sending.",
+  "repository": {
+    "url": "https://github.com/SanjaySunil/apple-mail-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "apple-mail-mcp-server",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

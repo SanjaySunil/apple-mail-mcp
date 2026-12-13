@@ -1,0 +1,10 @@
+name: Feature request
+description: Suggest something new
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to do with your email?
+    validations:
+      required: true
