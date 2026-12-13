@@ -1,7 +1,7 @@
 [project]
 name = "apple-mail-mcp-server"
 version = "0.1.0"
-description = "MCP server for Apple Mail on macOS: instant search and reading across all your accounts, plus safe, confirmed sending of real, properly threaded emails. Works with Claude, Claude Code, Cursor and any MCP client."
+description = "MCP server for Apple Mail on macOS: read, search and send email from Claude, Cursor and other MCP clients"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
