@@ -5,7 +5,8 @@
 **Let Claude, Cursor and any MCP client read, search and send email through Apple Mail on your Mac: instantly, reliably, and only with your OK.**
 
 [![CI](https://github.com/SanjaySunil/apple-mail-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/SanjaySunil/apple-mail-mcp/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/apple-mail-mcp-server.svg)](https://pypi.org/project/apple-mail-mcp-server/)
+[![Python](https://img.shields.io/pypi/pyversions/apple-mail-mcp-server.svg)](https://pypi.org/project/apple-mail-mcp-server/)
 [![macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](#requirements)
 [![MCP](https://img.shields.io/badge/MCP-server-blue.svg)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -66,7 +67,7 @@ You need [uv](https://docs.astral.sh/uv/) (`brew install uv`). Then add the serv
   "mcpServers": {
     "apple-mail": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/SanjaySunil/apple-mail-mcp", "apple-mail-mcp"]
+      "args": ["apple-mail-mcp-server"]
     }
   }
 }
@@ -75,7 +76,7 @@ You need [uv](https://docs.astral.sh/uv/) (`brew install uv`). Then add the serv
 **Claude Code**:
 
 ```bash
-claude mcp add --scope user apple-mail -- uvx --from git+https://github.com/SanjaySunil/apple-mail-mcp apple-mail-mcp
+claude mcp add --scope user apple-mail -- uvx apple-mail-mcp-server
 ```
 
 **Cursor / VS Code / Windsurf**: add the same `command` / `args` as in the Claude Desktop config to your MCP settings.
