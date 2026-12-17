@@ -44,6 +44,8 @@ Cursor, VS Code and the rest take the same `command`/`args`. If the client can't
 
 macOS won't let anything read Mail's data by default. Add whichever app runs the server (Claude, Cursor, your terminal) under System Settings > Privacy & Security > Full Disk Access, then restart it.
 
+Some apps, the Claude desktop app included, don't pass their own access on to the servers they start. There, add the program in your config's `command` as well: the real file, so `/opt/homebrew/Cellar/uv/<version>/bin/uvx` rather than the `/opt/homebrew/bin/uvx` link (`readlink -f $(which uvx)` prints it). Homebrew changes that path when it upgrades uv, so add it again after an upgrade. The error message names the program to add.
+
 The first time it looks up your accounts, macOS will also ask whether that app can control Mail. Say yes.
 
 That's enough for reading. Try "what came in today?"
@@ -97,7 +99,7 @@ Things you can ask:
 
 ## Troubleshooting
 
-"Can't open Apple Mail's database": the app running the server doesn't have Full Disk Access yet, or hasn't been restarted since you gave it.
+"Can't open Apple Mail's database": the server doesn't have Full Disk Access yet, or the app hasn't been restarted since you gave it. If the app already has it, add the program the error names (usually `uvx` or `uv`); see [Permissions](#permissions).
 
 "Couldn't ask Mail for its accounts": allow the app to control Mail under Privacy & Security > Automation.
 

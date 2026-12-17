@@ -20,6 +20,7 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import smtplib
 import sqlite3
 import ssl
@@ -84,10 +85,25 @@ def db() -> sqlite3.Connection:
         return conn
     except sqlite3.OperationalError as e:
         raise RuntimeError(
-            "Can't open Apple Mail's database. Give the app that runs this server (Claude) "
-            "Full Disk Access in System Settings > Privacy & Security > Full Disk Access, then restart it. "
-            f"({e})"
+            "Can't open Apple Mail's database: macOS hasn't given this server Full Disk Access. "
+            "Some apps (the Claude desktop app among them) don't pass their own access on to the servers they start, "
+            "so turning it on for the app isn't always enough. Add the program that starts this server"
+            f"{_launcher_hint()} under System Settings > Privacy & Security > Full Disk Access, "
+            f"then restart the app. ({e})"
         ) from e
+
+
+def _launcher_hint() -> str:
+    """Best-effort ' (/path/to/uv)' naming the program that started us, for the Full Disk Access error."""
+    try:
+        out = subprocess.run(["ps", "-o", "comm=", "-p", str(os.getppid())], capture_output=True, text=True, timeout=2)
+        name = out.stdout.strip()
+        path = name if name.startswith("/") else shutil.which(name) if name else None
+        if path:
+            return f" ({os.path.realpath(path)})"
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ""
 
 
 _accounts_cache: dict | None = None
